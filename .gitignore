@@ -1,0 +1,49 @@
+# ========== OS-specific ==========
+.DS_Store
+thumbs.db
+
+# ========== Python build / cache ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+*.dll
+*.egg-info/
+build/
+dist/
+wheels/
+_ext/
+.pytest_cache/
+
+# ========== PyTorch / Numpy / Pickle / TorchScript ==========
+*.pth
+*.pkl
+*.npy
+*.ts
+model_ts*.txt
+
+# ========== ONNX ==========
+*.onnx
+
+# ========== Jupyter / IPython ==========
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# ========== Editor settings / temp files ==========
+.idea/
+.vscode/
+*.swo
+*.swp
+*.swn
+*~
+_darcs/
+
+# ========== Node (for demo or frontend) ==========
+**/node_modules/
+package-lock.json
+yarn.lock
+
+# ========== NFS temp files ==========
+.nfs*
+
