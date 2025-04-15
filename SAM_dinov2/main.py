@@ -36,7 +36,7 @@ def load_image_from_url(url):
     response.raise_for_status()
     content_type = response.headers.get("Content-Type", "")
     if not content_type.startswith("image/"):
-        raise ValueError(f"❌ URL이 이미지가 아닙니다: {content_type}")
+        raise ValueError(f"URL이 이미지가 아닙니다: {content_type}")
     return Image.open(BytesIO(response.content)).convert("RGB")
 
 def load_or_initialize_pickle(pkl_path):
@@ -46,7 +46,7 @@ def load_or_initialize_pickle(pkl_path):
         with open(pkl_path, "rb") as f:
             return pickle.load(f)
     except (EOFError, pickle.UnpicklingError):
-        print("⚠️ 경고: pickle 파일이 비어 있거나 손상됨. 새로 시작합니다.")
+        print("경고: pickle 파일이 비어 있거나 손상됨. 새로 시작합니다.")
         return []
 
 def save_feature_incrementally(pkl_path, feature, category, img_url):
@@ -98,7 +98,7 @@ def extract_feature_with_sam(img_url):
     selected = mask_down > 0.5
     selected_features = patch_map[selected]
     if selected_features.shape[0] == 0:
-        print("❌ 마스크가 비어있습니다.")
+        print("마스크가 비어있습니다.")
         return None
 
     object_feature = selected_features.mean(dim=0)
@@ -114,16 +114,17 @@ def process_multiple_images(url_category_list, pkl_path="object_features.pkl"):
             feature = extract_feature_with_sam(url)
             if feature is not None:
                 save_feature_incrementally(pkl_path, feature, category, url)
-                print("✅ 저장 완료")
+                print("저장 완료")
             else:
-                print("⚠️ 특징 추출 실패 (마스크 없음)")
+                print("특징 추출 실패 (마스크 없음)")
         except Exception as e:
-            print(f"❌ 오류 발생: {e}")
+            print(f"오류 발생: {e}")
 
 # =============================
 # 사용 예시
 # =============================
 if __name__ == "__main__":
+    
     url_category_list = [
         ("https://plus.unsplash.com/premium_photo-1666277012916-1c1c7bc88122?w=1600&auto=format&fit=crop&q=60", "가방"),
         ("https://images.unsplash.com/photo-1591280063444-d3c514eb6e13?fm=jpg&q=60&w=3000", "자전거"),
