@@ -1,0 +1,14 @@
+name: object-analyzer
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.10
+  - flask
+  - requests
+  - pillow
+  - pytesseract
+  - pip
+  - pip:
+      - openai
+      
