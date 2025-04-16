@@ -16,6 +16,7 @@ wheels/
 _ext/
 .pytest_cache/
 tempCodeRunnerFile.py
+.env
 
 # ========== PyTorch / Numpy / Pickle / TorchScript ==========
 *.pth
