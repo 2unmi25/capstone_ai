@@ -5,6 +5,8 @@ channels:
   - defaults
 dependencies:
   - aom=3.7.1=h463b476_0
+  - appnope=0.1.4=pyhd8ed1ab_1
+  - asttokens=3.0.0=pyhd8ed1ab_1
   - black=25.1.0=pyha5154f8_0
   - brotli=1.1.0=hd74edd7_2
   - brotli-bin=1.1.0=hd74edd7_2
@@ -18,10 +20,15 @@ dependencies:
   - charset-normalizer=3.4.1=pyhd8ed1ab_0
   - click=8.1.8=pyh707e725_0
   - coloredlogs=15.0.1=pyhd8ed1ab_4
+  - comm=0.2.2=pyhd8ed1ab_1
   - contourpy=1.3.0=py39h85b62ae_2
   - cpython=3.9.22=py39hd8ed1ab_0
   - cycler=0.12.1=pyhd8ed1ab_1
   - dav1d=1.2.1=hb547adb_0
+  - debugpy=1.8.14=py39h941272d_0
+  - decorator=5.2.1=pyhd8ed1ab_0
+  - exceptiongroup=1.2.2=pyhd8ed1ab_1
+  - executing=2.1.0=pyhd8ed1ab_1
   - ffmpeg=6.1.0=gpl_hb51155c_103
   - filelock=3.18.0=pyhd8ed1ab_0
   - flake8=7.2.0=pyhd8ed1ab_0
@@ -50,11 +57,17 @@ dependencies:
   - hyperframe=6.1.0=pyhd8ed1ab_0
   - icu=73.2=hc8870d7_0
   - idna=3.10=pyhd8ed1ab_1
+  - importlib-metadata=8.6.1=pyha770c72_0
   - importlib-resources=6.5.2=pyhd8ed1ab_0
   - importlib_resources=6.5.2=pyhd8ed1ab_0
+  - ipykernel=6.29.5=pyh57ce528_0
+  - ipython=8.18.1=pyh707e725_3
   - isort=6.0.1=pyhd8ed1ab_0
   - jasper=4.0.0=hff9eb24_1
+  - jedi=0.19.2=pyhd8ed1ab_1
   - jinja2=3.1.6=pyhd8ed1ab_0
+  - jupyter_client=8.6.3=pyhd8ed1ab_1
+  - jupyter_core=5.7.2=pyh31011fe_1
   - kiwisolver=1.4.7=py39h157d57c_0
   - krb5=1.21.3=h237132a_0
   - lame=3.100=h1a8c8d9_1003
@@ -97,6 +110,7 @@ dependencies:
   - libopus=1.5.2=h48c0fde_0
   - libpng=1.6.47=h3783ad8_0
   - libprotobuf=3.21.12=ha614eb4_2
+  - libsodium=1.0.20=h99b78c6_0
   - libsqlite=3.49.1=h3f77e49_2
   - libssh2=1.11.1=h9cc3647_0
   - libtasn1=4.20.0=h5505292_0
@@ -112,6 +126,7 @@ dependencies:
   - markupsafe=3.0.2=py39hefdd603_1
   - matplotlib=3.9.4=py39hdf13c20_0
   - matplotlib-base=3.9.4=py39h7251d6c_0
+  - matplotlib-inline=0.1.7=pyhd8ed1ab_1
   - mccabe=0.7.0=pyhd8ed1ab_1
   - mpc=1.3.1=h8f1351a_1
   - mpfr=4.2.1=hb693164_3
@@ -120,6 +135,7 @@ dependencies:
   - mypy=1.15.0=py39hf3bc14e_0
   - mypy_extensions=1.0.0=pyha770c72_1
   - ncurses=6.5=h5e97a16_3
+  - nest-asyncio=1.6.0=pyhd8ed1ab_1
   - nettle=3.9.1=h40ed0f5_0
   - networkx=3.2.1=pyhd8ed1ab_0
   - numpy=1.26.4=py39h7aa2656_0
@@ -131,19 +147,26 @@ dependencies:
   - openssl=3.5.0=h81ee809_0
   - p11-kit=0.24.1=h29577a5_0
   - packaging=24.2=pyhd8ed1ab_2
+  - parso=0.8.4=pyhd8ed1ab_1
   - pathspec=0.12.1=pyhd8ed1ab_1
   - pcre2=10.44=h297a79d_2
+  - pexpect=4.9.0=pyhd8ed1ab_1
+  - pickleshare=0.7.5=pyhd8ed1ab_1004
   - pillow=10.0.0=py39h1641143_0
   - pip=25.0.1=pyh8b19718_0
   - pixman=0.44.2=h2f9eb0b_0
   - platformdirs=4.3.7=pyh29332c3_0
+  - prompt-toolkit=3.0.51=pyha770c72_0
   - protobuf=4.21.12=py39h23fbdae_0
   - psutil=7.0.0=py39hf3bc14e_0
   - pthread-stubs=0.4=hd74edd7_1002
+  - ptyprocess=0.7.0=pyhd8ed1ab_1
+  - pure_eval=0.2.3=pyhd8ed1ab_1
   - py-opencv=4.7.0=py39h900ff78_6
   - pycodestyle=2.13.0=pyhd8ed1ab_0
   - pycparser=2.22=pyh29332c3_1
   - pyflakes=3.3.2=pyhd8ed1ab_0
+  - pygments=2.19.1=pyhd8ed1ab_0
   - pyparsing=3.2.3=pyhd8ed1ab_1
   - pysocks=1.7.1=pyha55dd90_7
   - python=3.9.22=hdec7a8b_0_cpython
@@ -152,21 +175,25 @@ dependencies:
   - python_abi=3.9=6_cp39
   - pytorch=2.5.1=py3.9_0
   - pyyaml=6.0.2=py39hefdd603_2
+  - pyzmq=26.4.0=py39h80d5f2a_0
   - qhull=2020.2=h420ef59_5
   - readline=8.2=h1d1bf99_2
   - requests=2.32.3=pyhd8ed1ab_1
   - setuptools=78.1.0=pyhff2d567_0
   - six=1.17.0=pyhd8ed1ab_0
+  - stack_data=0.6.3=pyhd8ed1ab_1
   - svt-av1=1.7.0=hb765f3a_0
   - tk=8.6.13=h5083fa2_1
   - tomli=2.2.1=pyhd8ed1ab_1
   - torchvision=0.20.1=py39_cpu
   - tornado=6.4.2=py39hf3bc14e_0
+  - traitlets=5.14.3=pyhd8ed1ab_1
   - typing-extensions=4.13.2=h0e9735f_0
   - typing_extensions=4.13.2=pyh29332c3_0
   - tzdata=2025b=h78e105d_0
   - unicodedata2=16.0.0=py39hf3bc14e_0
   - urllib3=2.4.0=pyhd8ed1ab_0
+  - wcwidth=0.2.13=pyhd8ed1ab_1
   - wheel=0.45.1=pyhd8ed1ab_1
   - x264=1!164.3095=h57fd34a_2
   - x265=3.5=hbc6ce65_3
@@ -176,6 +203,7 @@ dependencies:
   - xz-gpl-tools=5.8.1=h9a6d368_0
   - xz-tools=5.8.1=h39f12f2_0
   - yaml=0.2.5=h3422bc3_2
+  - zeromq=4.3.5=hc1bb282_7
   - zipp=3.21.0=pyhd8ed1ab_1
   - zlib=1.3.1=h8359307_2
   - zstandard=0.23.0=py39hf3bc14e_1
@@ -183,16 +211,18 @@ dependencies:
   - pip:
       - annotated-types==0.7.0
       - anyio==4.9.0
+      - blinker==1.9.0
       - dinov2==0.0.1
       - distro==1.9.0
       - dnspython==2.7.0
-      - exceptiongroup==1.2.2
       - faiss-cpu==1.10.0
+      - flask==3.1.0
       - fsspec==2025.3.2
       - h11==0.14.0
       - httpcore==1.0.8
       - httpx==0.28.1
       - huggingface-hub==0.30.2
+      - itsdangerous==2.2.0
       - jiter==0.9.0
       - openai==1.74.0
       - pycocotools==2.0.8
@@ -202,10 +232,12 @@ dependencies:
       - python-dotenv==1.1.0
       - regex==2024.11.6
       - safetensors==0.5.3
+      - salesforce-lavis==1.0.1
       - sniffio==1.3.1
       - sympy==1.13.1
       - tokenizers==0.21.1
       - tqdm==4.67.1
       - transformers==4.51.3
       - typing-inspection==0.4.0
+      - werkzeug==3.1.3
 prefix: /opt/anaconda3/envs/SAM

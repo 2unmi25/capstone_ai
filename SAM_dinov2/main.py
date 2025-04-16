@@ -24,7 +24,7 @@ device = (
 dino_model = vit_large()
 dino_model.eval().to(device)
 
-sam_checkpoint = "../segment-anything/sam_vit_l_0b3195.pth"
+sam_checkpoint = "segment-anything/sam_vit_l_0b3195.pth"
 sam = sam_model_registry["vit_l"](checkpoint=sam_checkpoint).to(device)
 predictor = SamPredictor(sam)
 
