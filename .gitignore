@@ -24,6 +24,7 @@ tempCodeRunnerFile.py
 *.npy
 *.ts
 model_ts*.txt
+*.pt
 
 # ========== ONNX ==========
 *.onnx
