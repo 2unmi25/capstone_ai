@@ -1,0 +1,3 @@
+[submodule "captioning"]
+	path = captioning
+	url = https://github.com/arenran02/captioning.git
