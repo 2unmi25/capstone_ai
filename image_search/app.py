@@ -8,6 +8,45 @@ from transformers import AutoImageProcessor, Dinov2Model
 from dino_extractor import extract_vectors_from_urls
 import numpy as np
 
+
+"""
+API: /save_vector [POST]
+
+Description:
+- 이미지 URL들로부터 벡터를 추출하고 MongoDB에 저장합니다.
+- 분실물/습득물 간 유사한 항목을 벡터 검색을 통해 찾아 반환합니다.
+
+Request JSON Body:
+{
+    "image_urls": ["https://example.com/image1.jpg", "https://example.com/image2.jpg"],
+    "item_id": "item123",
+    "category": "가방",          # 예: 전자기기, 가방, 의류 등
+    "type": "분실물",            # "분실물" 또는 "습득물"
+    "threshold": 0.9,            # [선택] 유사도 임계값 (기본값: 0.9)
+    "top_k": 10                  # [선택] 최대 유사 항목 수 (기본값: 10)
+}
+
+Response JSON:
+Success (200):
+{
+    "message": "Vector saved successfully",
+    "item_id": "item123",
+    "similar_items": [
+        {
+            "item_id": "item456",
+            "similarity": 0.925
+        },
+        ...
+    ]
+}
+
+Error (400 or 500):
+{
+    "error": "에러 메시지"
+}
+"""
+
+
 # Flask 앱 초기화
 app = Flask(__name__)
 
