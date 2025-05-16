@@ -8,44 +8,7 @@ from transformers import AutoImageProcessor, Dinov2Model
 from dino_extractor import extract_vectors_from_urls
 import numpy as np
 
-
-"""
-API: /save_vector [POST]
-
-Description:
-- 이미지 URL들로부터 벡터를 추출하고 MongoDB에 저장합니다.
-- 분실물/습득물 간 유사한 항목을 벡터 검색을 통해 찾아 반환합니다.
-
-Request JSON Body:
-{
-    "image_urls": ["https://example.com/image1.jpg", "https://example.com/image2.jpg"],
-    "item_id": "item123",
-    "category": "가방",          # 예: 전자기기, 가방, 의류 등
-    "type": "분실물",            # "분실물" 또는 "습득물"
-    "threshold": 0.9,            # [선택] 유사도 임계값 (기본값: 0.9)
-    "top_k": 10                  # [선택] 최대 유사 항목 수 (기본값: 10)
-}
-
-Response JSON:
-Success (200):
-{
-    "message": "Vector saved successfully",
-    "item_id": "item123",
-    "similar_items": [
-        {
-            "item_id": "item456",
-            "similarity": 0.925
-        },
-        ...
-    ]
-}
-
-Error (400 or 500):
-{
-    "error": "에러 메시지"
-}
-"""
-
+# conda activate SAM
 
 # Flask 앱 초기화
 app = Flask(__name__)
@@ -80,7 +43,7 @@ def save_item_vector(collection, item_id: str, vector: list[float], category: st
         upsert=True
     )
 
-def find_similar_items(collection, query_vector: np.ndarray, category: str, item_type: str, threshold: float = 0.9, top_k: int = 10) -> list:
+def find_matched_items(collection, query_vector: np.ndarray, category: str, item_type: str, threshold: float = 0.9, top_k: int = 10) -> list:
     """MongoDB Atlas Vector Search + category/type 필터링"""
 
     # type 매칭 규칙
@@ -113,19 +76,19 @@ def find_similar_items(collection, query_vector: np.ndarray, category: str, item
 
     results = list(collection.aggregate(pipeline))
 
-    similar_items = []
+    matched_items = []
     for doc in results:
         similarity = doc.get("similarity", 0.0)
         if similarity >= threshold:
-            similar_items.append({
+            matched_items.append({
                 "item_id": doc["item_id"],
                 "similarity": similarity
             })
 
-    return similar_items
+    return matched_items
 
 
-@app.route("/save_vector", methods=["POST"])
+@app.route("/api/v1/match-items", methods=["POST"])
 def save_vector():
     try:
         data = request.get_json()
@@ -145,14 +108,13 @@ def save_vector():
         save_item_vector(collection, item_id, item_vector.tolist(), category, item_type)
 
         # 검색 (category/type 고려)
-        similar_items = find_similar_items(collection, item_vector, category, item_type, threshold=threshold, top_k=top_k)
+        matched_items = find_matched_items(collection, item_vector, category, item_type, threshold=threshold, top_k=top_k)
 
-        similar_items = [item for item in similar_items if item["item_id"] != item_id]
+        matched_items = [item for item in matched_items if item["item_id"] != item_id]
 
         return jsonify({
-            "message": "Vector saved successfully",
             "item_id": item_id,
-            "similar_items": similar_items
+            "matched_items": matched_items
         }), 200
 
     except Exception as e:
