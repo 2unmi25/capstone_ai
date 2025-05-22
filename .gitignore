@@ -1,6 +1,7 @@
 # ========== OS-specific ==========
 .DS_Store
 thumbs.db
+*.jpg
 
 # ========== Python build / cache ==========
 __pycache__/

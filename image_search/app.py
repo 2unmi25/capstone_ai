@@ -43,7 +43,7 @@ def save_item_vector(collection, item_id: str, vector: list[float], category: st
         upsert=True
     )
 
-def find_matched_items(collection, query_vector: np.ndarray, category: str, item_type: str, threshold: float = 0.9, top_k: int = 10) -> list:
+def find_matched_items(collection, query_vector: np.ndarray, category: str, item_type: str, threshold: float = 0.3, top_k: int = 3) -> list:
     """MongoDB Atlas Vector Search + category/type 필터링"""
 
     # type 매칭 규칙

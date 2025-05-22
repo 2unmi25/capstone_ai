@@ -1,92 +1,69 @@
-import requests
-import pandas as pd
-from datetime import datetime, timedelta
-import time
 import os
-import xml.etree.ElementTree as ET
-from dotenv import load_dotenv
+import torch
+from PIL import Image
+from torchvision import transforms
+from torch.utils.data import Dataset, DataLoader
+import pandas as pd
+from tqdm import tqdm
+import clip
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import LabelEncoder
 
-load_dotenv()
+# CLIP 모델 불러오기
+device = "cuda" if torch.cuda.is_available() else "cpu"
+model, preprocess = clip.load("ViT-B/32", device=device)
 
-BASE_URL = "http://apis.data.go.kr/1320000/LosfundInfoInqireService/getLosfundInfoAccToClAreaPd"
-SERVICE_KEY = os.getenv("SERVICE_KEY")
+# CSV 파일 로드
+df = pd.read_csv("./dataset/dataset_with_paths.csv")  # 경로 수정 필요
+label_encoder = LabelEncoder()
+df['label'] = label_encoder.fit_transform(df['product_name'])  # 또는 category1/2 등 다른 기준
 
-print("🔑 SERVICE_KEY:", SERVICE_KEY)
+# Custom Dataset 정의
+class CustomImageDataset(Dataset):
+    def __init__(self, dataframe, transform=None):
+        self.df = dataframe
+        self.transform = transform
 
-START_DATE = datetime(2024, 5, 1)
-END_DATE = datetime(2024, 12, 31)
+    def __len__(self):
+        return len(self.df)
 
-def fetch_data(start_date, end_date, page=1):
-    params = {
-        'serviceKey': SERVICE_KEY,
-        'START_YMD': start_date.strftime('%Y%m%d'),
-        'END_YMD': end_date.strftime('%Y%m%d'),
-        'pageNo': page,
-        'numOfRows': 100,
-    }
-    response = requests.get(BASE_URL, params=params)
+    def __getitem__(self, idx):
+        img_path = './dataset/' + self.df.iloc[idx]['local_path']
+        label = self.df.iloc[idx]['label']
+        image = Image.open(img_path).convert("RGB")
+        if self.transform:
+            image = self.transform(image)
+        return image, label
 
-    try:
-        root = ET.fromstring(response.content)
-    except ET.ParseError as e:
-        print("[ERROR] XML 파싱 실패:", e)
-        print("[DEBUG] 응답 내용:", response.text[:500])
-        return []
+# 데이터셋 생성
+dataset = CustomImageDataset(df, transform=preprocess)
+dataloader = DataLoader(dataset, batch_size=16, shuffle=False)
 
-    items = root.findall(".//item")
-    results = []
-    for item in items:
-        get_text = lambda tag: item.findtext(tag, default='').strip()
+# 특징 추출
+def get_features(dataloader):
+    all_features = []
+    all_labels = []
 
-        image_url = get_text('fdFilePathImg')
-        if image_url == "https://www.lost112.go.kr/lostnfs/images/sub/img02_no_img.gif":
-            continue  # 이미지 없는 항목은 건너뜀
+    with torch.no_grad():
+        for images, labels in tqdm(dataloader):
+            images = images.to(device)
+            features = model.encode_image(images)
+            all_features.append(features.cpu())
+            all_labels.append(labels)
 
-        results.append({
-            'image_url': image_url,
-            'description': get_text('fdPrdtNm'),
-            'product_name': get_text('fdPrdtNm'),
-            'category': get_text('prdtClNm')
-        })
+    return torch.cat(all_features).numpy(), torch.cat(all_labels).numpy()
 
-    return results
+features, labels = get_features(dataloader)
 
-# 전체 데이터 수집 루프
-all_data = []
-delta = timedelta(days=7)
-current = START_DATE
+# 로지스틱 회귀 학습
+classifier = LogisticRegression(random_state=0, C=0.316, max_iter=1000, verbose=1)
+classifier.fit(features, labels)
 
-while current < END_DATE:
-    period_start = current
-    period_end = min(current + delta - timedelta(days=1), END_DATE)
-    print(f"📅 Fetching: {period_start.date()} ~ {period_end.date()}")
+# 분류 정확도 확인
+predictions = classifier.predict(features)
+accuracy = np.mean((labels == predictions).astype(float)) * 100
+print(f"Accuracy = {accuracy:.2f}%")
 
-    page = 1
-    while True:
-        items = fetch_data(period_start, period_end, page)
-        if not items:
-            break
-
-        all_data.extend(items)
-        page += 1
-        time.sleep(0.2)  # 페이지 간 요청 간격
-
-    current += delta
-    time.sleep(0.5)  # 구간 간 요청 간격
-
-
-# CSV로 저장
-df = pd.DataFrame(all_data)
-
-csv_path = 'lost_items_dataset.csv'
-
-# 기존 CSV가 있으면 불러와서 이어붙이기
-if os.path.exists(csv_path):
-    existing_df = pd.read_csv(csv_path)
-    combined_df = pd.concat([existing_df, df], ignore_index=True)
-else:
-    combined_df = df
-
-# 덮어쓰기 저장
-combined_df.to_csv(csv_path, index=False)
-print("✅ 저장 완료: lost_items_dataset.csv (이어쓰기 포함)")
+# 역변환 예시
+print(label_encoder.inverse_transform(np.unique(predictions)))
