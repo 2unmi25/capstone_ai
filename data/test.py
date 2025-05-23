@@ -103,6 +103,9 @@ class CLIPWithMLP(nn.Module):
 mlp_classifier = MLPClassifier().to(device)
 model = CLIPWithMLP(clip_image_encoder, mlp_classifier).to(device)
 
+model.load_state_dict(torch.load("clip_with_mlp.pth", map_location=device))
+print("✅ 모델 가중치 로드 완료!")
+
 # 손실함수와 옵티마이저
 criterion = nn.CrossEntropyLoss()
 optimizer = optim.Adam(model.parameters(), lr=1e-4)
@@ -146,7 +149,7 @@ def evaluate(model, dataloader):
 
 
 # 학습 루프
-EPOCHS = 100
+EPOCHS = 10
 for epoch in range(EPOCHS):
     loss = train(model, train_loader, optimizer, criterion)
     acc = evaluate(model, test_loader)
