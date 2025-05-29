@@ -1,18 +1,19 @@
 import pandas as pd
+import json
 
 # CSV 파일 로드
-df = pd.read_csv("../dataset/dataset_with_paths.csv")
+df = pd.read_csv("../dataset/final_dataset.csv")
 
-# category1과 category2의 고유 항목 출력
-print("Category1 Unique Values:")
-print(df['category1'].unique())
+# 중복 제거 후 category 별 product 리스트로 묶기
+category_map = (
+    df.groupby("new_category")["product_name_en"]
+    .unique()  # 중복 제거
+    .apply(list)  # numpy array → list로 변환
+    .to_dict()
+)
 
-print("\nCategory2 Unique Values:")
-print(df['category2'].unique())
+# JSON 파일로 저장
+with open("../dataset/category_to_products.json", "w", encoding="utf-8") as f:
+    json.dump(category_map, f, ensure_ascii=False, indent=4)
 
-# 원한다면 분포도 확인 가능
-print("\nCategory1 Value Counts:")
-print(df['category1'].value_counts())
-
-print("\nCategory2 Value Counts:")
-print(df['category2'].value_counts())
+print("✅ 저장 완료: category_to_products.json")
