@@ -39,7 +39,7 @@ class ImageDescription(BaseModel):
 
 from app.core.category_classifier import predict_category
 
-@router.post("/describe", response_model=ImageDescription)
+@router.post("/describe-item", response_model=ImageDescription)
 async def describe_image(request: ImageRequest):
     if not request.image_urls:
         raise HTTPException(status_code=400, detail="No image URLs provided")
